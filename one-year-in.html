@@ -1,0 +1,2006 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23101316'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Arial,Helvetica,sans-serif'%20font-weight='bold'%20font-size='36'%20fill='%2375E3B3'%20text-anchor='middle'%3E%26amp;%3C/text%3E%3C/svg%3E" />
+<title>Lived &amp; Reviewed</title>
+<meta name="description" content="Lived and Reviewed. All products are reviewed three times — first take, three months, and a full year in. Concerts, shows, and food and restaurants get one visit and one honest verdict: would I go again, or eat there again?" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#101316;
+    --bg-soft:#15191d;
+    --surface:#1A1F23;
+    --ink:#F2F5F3;
+    --ink-2:#c6cfca;
+    --muted:#93a29a;
+    --line:#2a3238;
+    --line-strong:#3d474f;
+    --green:#75E3B3;
+    --green-bright:#8feec6;
+    --green-tint:#1d2f28;
+    --on-accent:#0c1210;
+    --amber:#F7C76B;
+    --amber-tint:#2e2a1c;
+    --on-amber:#1a1405;
+    --pending-bg:#232a30;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.28);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Manrope", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  a{color:inherit}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+  /* ————— Hero / brand lockup — compact, upright ————— */
+  .hero{padding:30px 0 0}
+  .lockup{max-width:860px}
+  .lockup h1{
+    font-family:"Manrope", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-weight:800;
+    font-size:clamp(34px, 5.2vw, 52px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin:0;
+  }
+  .lockup h1 em{font-style:normal; font-weight:800}
+  .paired{
+    display:flex; align-items:center; gap:16px; margin-top:14px;
+  }
+  .paired .rule{height:2px; width:56px; background:var(--green); flex:none}
+  .paired p{
+    margin:0;
+    font-family:"Manrope", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-style:normal;
+    font-size:clamp(17px, 2.2vw, 21px);
+    line-height:1.2;
+    color:var(--green);
+    font-weight:700;
+  }
+  .byline{
+    margin-top:20px; font-size:15px; font-weight:700; letter-spacing:.01em;
+  }
+  .byline span{color:var(--muted); font-weight:600}
+  .concept{
+    margin-top:18px; max-width:640px;
+    font-size:17.5px; line-height:1.6; color:var(--ink-2);
+  }
+  .concept strong{color:var(--ink)}
+
+  /* ————— Count strip ————— */
+  .counts{
+    margin-top:30px;
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .count{padding:26px 8px 26px 0}
+  .count + .count{border-left:1px solid var(--line); padding-left:28px}
+  .count .num{
+    font-family:"Manrope", system-ui, sans-serif;
+    font-size:clamp(36px, 5vw, 48px); line-height:1; font-weight:800; letter-spacing:-.02em;
+  }
+  .count .num small{font-size:.45em; color:var(--muted); font-family:"Manrope",sans-serif; font-weight:700; vertical-align:.35em; margin-left:4px}
+  .count .label{margin-top:8px; font-size:14px; font-weight:700}
+  .count .sub{font-size:13.5px; color:var(--muted); margin-top:2px; max-width:26ch}
+  .count.yes .num{color:var(--green)}
+  @media (max-width:640px){
+    .counts{grid-template-columns:1fr}
+    .count{padding:20px 0}
+    .count + .count{border-left:none; border-top:1px solid var(--line); padding-left:0}
+  }
+
+  /* ————— Signature timeline ————— */
+  .timeline-section{padding:56px 0 8px}
+  .section-head{max-width:680px}
+  .section-head h2{
+    font-family:"Manrope", system-ui, sans-serif; font-weight:800;
+    font-size:clamp(26px, 3.6vw, 36px); line-height:1.1; letter-spacing:-.02em; margin:0;
+  }
+  .section-head p{color:var(--ink-2); font-size:17px; margin:14px 0 0}
+
+  .timeline{
+    margin-top:44px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:36px 36px 30px;
+  }
+  .track-wrap{position:relative; padding:6px 2px 0}
+  .track{position:absolute; left:16.66%; right:16.66%; top:23px; height:2px; background:var(--line-strong)}
+  .track-fill{position:absolute; left:0; top:0; height:100%; width:0%; background:var(--green); transition:width .5s ease}
+  .markers{display:grid; grid-template-columns:repeat(3,1fr); position:relative}
+  .marker{
+    background:none; border:none; padding:0 8px; text-align:center; color:inherit;
+    display:flex; flex-direction:column; align-items:center; gap:0; min-height:44px;
+  }
+  .marker .pip{
+    width:46px; height:46px; border-radius:50%;
+    border:2px solid var(--line-strong); background:var(--bg);
+    display:grid; place-items:center;
+    font-family:"Manrope", system-ui, sans-serif; font-size:19px; font-weight:800;
+    transition:all .25s ease; position:relative; z-index:1;
+  }
+  .marker .when{margin-top:14px; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+  .marker .name{margin-top:4px; font-family:"Manrope", system-ui, sans-serif; font-size:clamp(17px,2.4vw,21px); font-weight:700; line-height:1.15}
+  .marker[aria-pressed="true"] .pip{background:var(--green); border-color:var(--green); color:var(--on-accent); transform:scale(1.06)}
+  .marker[aria-pressed="true"] .when{color:var(--green)}
+  .marker:focus-visible{outline:2px solid var(--green); outline-offset:4px; border-radius:12px}
+
+  .marker-detail{
+    margin-top:30px; border-top:1px solid var(--line); padding-top:24px;
+    display:grid; grid-template-columns:180px 1fr; gap:8px 32px; align-items:start;
+  }
+  .marker-detail .d-when{font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--green); padding-top:4px}
+  .marker-detail h3{font-family:"Manrope", system-ui, sans-serif; font-weight:800; font-size:22px; margin:0 0 6px; line-height:1.15; letter-spacing:-.01em}
+  .marker-detail p{margin:0; color:var(--ink-2); font-size:16px; max-width:62ch}
+  @media (max-width:640px){
+    .timeline{padding:26px 18px 22px}
+    .marker-detail{grid-template-columns:1fr}
+    .track{left:16.66%; right:16.66%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .track-fill{transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  .verdict-note{
+    margin-top:26px; display:flex; gap:14px; align-items:flex-start;
+    background:var(--green-tint); border-radius:14px; padding:18px 20px;
+  }
+  .verdict-note .badge{
+    flex:none; font-weight:800; font-size:13px; letter-spacing:.06em;
+    background:var(--green); color:var(--on-accent); border-radius:999px; padding:6px 12px; margin-top:1px;
+  }
+  .verdict-note p{margin:0; font-size:15px; color:var(--ink-2)}
+  .verdict-note p strong{color:var(--ink)}
+
+  /* ————— Slate ————— */
+  .slate-section{padding:44px 0 24px}
+  .slate-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap}
+  .filters{display:flex; gap:8px; flex-wrap:wrap}
+  .filter-btn{
+    border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2);
+    border-radius:999px; padding:10px 18px; font-weight:700; font-size:14px; min-height:44px;
+    transition:all .2s ease;
+  }
+  .filter-btn[aria-pressed="true"]{background:var(--green); color:var(--on-accent); border-color:var(--green)}
+  .filter-btn:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+
+  .slate-note{margin-top:18px; font-size:14px; color:var(--muted); max-width:70ch}
+  .slate-note strong{color:var(--ink-2)}
+
+  .slate{margin-top:26px; border-top:1px solid var(--line)}
+  .review-row{
+    display:grid;
+    grid-template-columns:52px 1fr auto;
+    gap:8px 24px; align-items:center;
+    padding:24px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  .review-row[hidden]{display:none}
+  .r-num{
+    font-family:"Manrope", system-ui, sans-serif; font-size:19px; color:var(--muted); font-weight:800;
+  }
+  .r-main h3{margin:0; font-size:18px; font-weight:800; letter-spacing:-.01em}
+  .r-main h3 .pending-name{color:var(--ink-2); font-weight:700}
+  .r-meta{margin-top:3px; font-size:13.5px; color:var(--muted)}
+  /* mini timeline */
+  .mini{display:flex; align-items:center; gap:0; margin-top:12px; max-width:340px}
+  .mini .m-dot{
+    width:13px; height:13px; border-radius:50%; flex:none;
+    border:2px solid var(--line-strong); background:var(--bg);
+  }
+  .mini .m-dot.done{background:var(--green); border-color:var(--green)}
+  .mini .m-dot.next{border-color:var(--amber); background:var(--amber-tint); box-shadow:0 0 0 3px var(--amber-tint)}
+  .mini .m-line{height:2px; flex:1; background:var(--line)}
+  .mini .m-line.done{background:var(--green)}
+  .mini-labels{display:flex; justify-content:space-between; max-width:340px; margin-top:6px; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted)}
+  .r-side{text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+  /* Verdict block: verdict pill, star rating, and stage/date line always
+     stack in this one order, in this one place, on every review card. */
+  .r-side .pill{order:1}
+  .r-side .r-stars{order:2}
+  .r-side .r-verdict-text{order:3}
+  .pill{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:12.5px; font-weight:800; letter-spacing:.03em;
+    border-radius:999px; padding:7px 13px; white-space:nowrap;
+  }
+  .pill::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+  .pill.stage{background:var(--pending-bg); color:var(--ink-2)}
+  .pill.stage.due{color:var(--amber)}
+  .pill.verdict-yes{background:var(--green); color:var(--on-accent)}
+  .pill.verdict-pending{background:transparent; border:1px solid var(--line-strong); color:var(--muted)}
+  .r-verdict-text{font-size:13px; color:var(--muted)}
+  .r-verdict-text strong{color:var(--green); font-size:14px}
+  .r-review{margin:10px 0 0; font-size:15.5px; line-height:1.6; color:var(--ink-2); max-width:62ch}
+  .r-review strong{color:var(--ink)}
+  .r-tip{
+    margin-top:14px; max-width:62ch;
+    background:var(--amber-tint); border-radius:12px; padding:12px 14px;
+    font-size:14.5px; line-height:1.55; color:var(--ink-2);
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .r-tip .tip-label{
+    flex:none; font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+    background:var(--amber); color:var(--on-amber); border-radius:999px; padding:4px 9px; margin-top:1px;
+  }
+  .r-tip p{margin:0}
+  .r-tip p strong{color:var(--ink)}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  /* ————— Star rating ————— */
+  .r-stars{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:15px; line-height:1; white-space:nowrap;
+  }
+  .r-stars[hidden]{display:none}
+  .r-stars .star-glyphs{color:var(--amber); letter-spacing:2px; font-size:17px}
+  .r-stars .star-glyphs .off{color:var(--line-strong)}
+  .r-stars .star-glyphs .half-star{position:relative; display:inline-block; width:1em; height:1em; line-height:1; vertical-align:top}
+  .r-stars .star-glyphs .half-star .half-bg{color:var(--line-strong)}
+  .r-stars .star-glyphs .half-star .half-filled{position:absolute; left:0; top:0; width:50%; overflow:hidden; color:var(--amber); white-space:nowrap}
+  .r-stars .star-glyphs .half-star, .r-stars .star-glyphs .half-star *{letter-spacing:0}
+
+  /* ————— Owner area ————— */
+  .owner-group{margin-top:36px}
+  .owner-group > h3{
+    font-family:"Manrope", system-ui, sans-serif; font-weight:800; font-size:21px; margin:0 0 6px; letter-spacing:-.01em;
+  }
+  .owner-list{border-top:1px solid var(--line); margin-top:14px}
+  .owner-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px 24px; flex-wrap:wrap;
+    padding:18px 4px; border-bottom:1px solid var(--line);
+  }
+  .owner-row .o-name{font-weight:800; font-size:16px; min-width:0}
+  .owner-row .o-meta{font-size:13px; color:var(--muted); margin-top:2px}
+  .owner-row .o-preview{font-size:13px; color:var(--muted); margin-top:4px}
+  .owner-row .o-preview strong{color:var(--ink-2)}
+  .star-picker{display:flex; align-items:center; gap:6px; flex:none}
+  .star-btn{
+    width:44px; height:44px; min-height:44px; padding:0;
+    border:1px solid var(--line-strong); border-radius:12px;
+    background:var(--surface); color:var(--line-strong);
+    font-size:21px; line-height:1; display:grid; place-items:center;
+    transition:all .15s ease;
+  }
+  .star-btn[aria-pressed="true"]{color:var(--amber); border-color:var(--amber); background:var(--amber-tint)}
+  .star-btn .star-char{display:inline-block; line-height:1; pointer-events:none}
+  .star-btn.half-on{border-color:var(--amber); background:var(--amber-tint)}
+  .star-btn.half-on .star-char{background:linear-gradient(90deg, var(--amber) 50%, var(--line-strong) 50%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent}
+  .star-btn:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+  .star-clear{
+    border:none; background:none; color:var(--muted);
+    font-size:13px; font-weight:800; padding:10px 8px; min-height:44px; text-decoration:underline; text-underline-offset:3px;
+  }
+  .star-clear:focus-visible{outline:2px solid var(--green); outline-offset:2px; border-radius:8px}
+  @media (max-width:640px){ .owner-row{flex-direction:column; align-items:flex-start} }
+
+  /* ————— Instructions ————— */
+  .steps{margin-top:36px; border-top:1px solid var(--line)}
+  .step{
+    display:grid; grid-template-columns:52px 1fr; gap:8px 24px;
+    padding:24px 4px; border-bottom:1px solid var(--line); align-items:start;
+  }
+  .step .s-num{font-family:"Manrope", system-ui, sans-serif; font-size:19px; color:var(--muted); font-weight:800}
+  .step h3{margin:0; font-size:17px; font-weight:800}
+  .step p{margin:5px 0 0; color:var(--ink-2); font-size:15.5px; max-width:62ch}
+  .step p .star-inline{color:var(--amber); letter-spacing:2px}
+  @media (max-width:640px){
+    .review-row{grid-template-columns:36px 1fr; padding:20px 0}
+    .r-side{grid-column:2; align-items:flex-start; text-align:left; flex-direction:row; flex-wrap:wrap; align-items:center}
+  }
+  .empty-filter{
+    padding:36px 0; text-align:center; color:var(--muted); font-size:15px; border-bottom:1px solid var(--line);
+  }
+  .empty-filter[hidden]{display:none}
+
+  /* ————— Standard ————— */
+  .standard{padding:56px 0 72px}
+  .standard-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .standard-cell{padding:34px 36px}
+  .standard-cell + .standard-cell{border-left:1px solid var(--line)}
+  .standard-cell h3{font-family:"Manrope", system-ui, sans-serif; font-weight:800; font-size:21px; margin:0 0 10px; line-height:1.15; letter-spacing:-.01em}
+  .standard-cell p{margin:0; color:var(--ink-2); font-size:15.5px}
+  @media (max-width:720px){
+    .standard-grid{grid-template-columns:1fr}
+    .standard-cell{padding:26px 22px}
+    .standard-cell + .standard-cell{border-left:none; border-top:1px solid var(--line)}
+  }
+
+  /* ————— Section navigation — modern text-link menu, no pills ————— */
+  .section-nav{
+    position:sticky; top:0; z-index:30;
+    background:var(--bg); border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex; align-items:center; gap:28px; flex-wrap:nowrap; padding-top:8px; padding-bottom:8px}
+  .nav-links{display:flex; align-items:center; gap:26px; margin-left:auto; flex-wrap:nowrap}
+  .nav-btn{
+    position:relative; border:none; background:transparent; color:var(--muted);
+    border-radius:0; padding:10px 2px; font-weight:700; font-size:14.5px; white-space:nowrap;
+    transition:color .2s ease;
+  }
+  .nav-btn::after{
+    content:""; position:absolute; left:0; right:0; bottom:2px; height:2px;
+    background:transparent; transition:background .2s ease;
+  }
+  .nav-btn:hover{color:var(--ink)}
+  .nav-btn[aria-current="page"]{color:var(--ink)}
+  .nav-btn[aria-current="page"]::after{background:var(--green)}
+  .nav-btn:focus-visible{outline:2px solid var(--green); outline-offset:4px; border-radius:4px}
+  .menu-toggle{
+    display:none; align-items:center; gap:9px; margin-left:auto; flex:none;
+    border:none; background:transparent; color:var(--ink);
+    font-weight:800; font-size:15px; padding:8px 4px; min-height:44px; border-radius:4px;
+  }
+  .menu-toggle:focus-visible{outline:2px solid var(--green); outline-offset:4px}
+  .menu-toggle .mt-icon{display:inline-flex; flex-direction:column; gap:5px; width:22px}
+  .menu-toggle .mt-icon span{display:block; height:2px; background:currentColor; border-radius:1px; transition:transform .2s ease, opacity .2s ease}
+  .menu-toggle[aria-expanded="true"] .mt-icon span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] .mt-icon span:nth-child(2){opacity:0}
+  .menu-toggle[aria-expanded="true"] .mt-icon span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  /* Below desktop width the text row would squeeze — switch to the
+     slim bar + dropdown panel (same behaviour as phones). */
+  @media (max-width:900px){
+    .nav-inner{flex-wrap:wrap; gap:8px}
+    .menu-toggle{display:inline-flex}
+    .nav-links{
+      display:none; flex-direction:column; align-items:stretch; gap:0;
+      flex:1 1 100%; width:100%; margin-left:0;
+      border-top:1px solid var(--line); margin-top:2px; padding:4px 0 2px;
+    }
+    .section-nav.menu-open .nav-links{display:flex}
+    .section-nav .nav-btn{
+      display:flex; align-items:center; width:100%; min-height:52px; height:auto;
+      text-align:left; padding:13px 6px 13px 16px; font-size:17px; font-weight:700;
+      white-space:normal; color:var(--ink-2); border-bottom:1px solid var(--line);
+    }
+    .section-nav .nav-btn:last-child{border-bottom:none}
+    .section-nav .nav-btn::after{display:none}
+    .section-nav .nav-btn::before{
+      content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px;
+      background:transparent; border-radius:2px;
+    }
+    .section-nav .nav-btn[aria-current="page"]{color:var(--ink)}
+    .section-nav .nav-btn[aria-current="page"]::before{background:var(--green)}
+    html{scroll-padding-top:68px}
+  }
+  .brand-chip{
+    display:flex; align-items:center; gap:10px;
+    background:none; border:none; padding:4px 10px 4px 0; color:var(--ink);
+  }
+  .brand-chip .brand-name{
+    font-family:"Manrope", system-ui, sans-serif; font-size:20px; font-weight:800;
+    letter-spacing:-.015em; white-space:nowrap;
+  }
+  .brand-chip:focus-visible{outline:2px solid var(--green); outline-offset:2px; border-radius:10px}
+  .monogram{display:inline-flex; flex:none}
+  .monogram svg{display:block; border-radius:10px}
+  .nav-note{display:none}
+
+  .view[hidden]{display:none}
+
+  /* Products home: no big decorative hero block — the compact intro is
+     followed straight by the review slate, so a real review entry is
+     visible immediately; the explainer timeline sits below the slate. */
+  #view-products{display:flex; flex-direction:column}
+  #view-products[hidden]{display:none}
+  #view-products > .hero{order:0}
+  #view-products > .slate-section{order:1}
+  #view-products > .timeline-section{order:2}
+  #view-products > .standard{order:3}
+
+  /* ————— Secondary section heroes ————— */
+  .hero-sm{padding:30px 0 0}
+  .lockup .brand-title{
+    font-family:"Manrope", system-ui, sans-serif;
+    font-weight:800;
+    font-size:clamp(24px, 3.4vw, 32px);
+    line-height:1.05;
+    letter-spacing:-.02em;
+    margin:0;
+  }
+  .lockup .brand-title em{font-style:normal; font-weight:800}
+  .section-title{
+    margin:22px 0 0;
+    font-family:"Manrope", system-ui, sans-serif; font-weight:800;
+    font-size:clamp(28px, 4.4vw, 40px); line-height:1.05; letter-spacing:-.02em;
+  }
+  .foot-nav{display:flex; gap:6px 22px; flex-wrap:wrap; margin-top:18px}
+  .foot-nav .nav-btn{border:none}
+
+  /* ————— Tips & Tricks view ————— */
+  html{scroll-padding-top:76px}
+  .tips-list{margin-top:26px; border-top:1px solid var(--line)}
+  .tip-group{padding:26px 4px 28px; border-bottom:1px solid var(--line)}
+  .tip-group-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px 24px; flex-wrap:wrap}
+  .tip-group-head h3{margin:0; font-size:19px; font-weight:800; letter-spacing:-.01em}
+  .tip-group-head .t-meta{margin-top:3px; font-size:13.5px; color:var(--muted)}
+  .tip-group .r-tip{margin-top:16px; max-width:72ch; font-size:15.5px}
+  .tip-back-btn{
+    border:1px solid var(--line-strong); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:10px 18px; font-weight:800; font-size:14px; min-height:44px;
+    white-space:nowrap; transition:all .2s ease;
+  }
+  .tip-back-btn:hover{border-color:var(--green); color:var(--green)}
+  .tip-back-btn:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+  .tips-empty{padding:36px 0; color:var(--muted); font-size:15px; border-bottom:1px solid var(--line); max-width:62ch}
+  .tips-empty[hidden]{display:none}
+  .review-row.flash{animation:tipFlash 1.6s ease}
+  @keyframes tipFlash{
+    0%{background:var(--amber-tint)}
+    100%{background:transparent}
+  }
+  @media (prefers-reduced-motion: reduce){ .review-row.flash{animation:none} }
+
+  /* Motion is for feedback only — and never for reduced-motion users */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{transition:none !important; animation:none !important}
+    html{scroll-behavior:auto}
+  }
+
+  /* ————— Owner tip editor ————— */
+  .tip-editor{flex:1 1 320px; min-width:0}
+  .tip-editor textarea{
+    width:100%; min-height:76px; resize:vertical;
+    font:inherit; font-size:15px; line-height:1.5; color:var(--ink);
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:12px;
+    padding:11px 13px;
+  }
+  .tip-editor textarea:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+  .tip-editor-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center}
+  .tip-save-btn{
+    border:1px solid var(--green); background:var(--green); color:var(--on-accent);
+    border-radius:999px; padding:10px 18px; font-weight:800; font-size:14px; min-height:44px;
+  }
+  .tip-save-btn:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+  .tip-clear-btn{
+    border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2);
+    border-radius:999px; padding:10px 16px; font-weight:800; font-size:14px; min-height:44px;
+  }
+  .tip-clear-btn:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+  .tip-status{font-size:13px; color:var(--muted); margin-top:8px}
+  .tip-status strong{color:var(--ink-2)}
+
+  /* ————— Footer ————— */
+  footer{border-top:1px solid var(--line); background:var(--bg-soft)}
+  .foot{padding:40px 0 48px; display:flex; justify-content:space-between; gap:28px; flex-wrap:wrap; align-items:flex-start}
+  .foot .f-lockup{font-family:"Manrope", system-ui, sans-serif; font-size:24px; font-weight:800; line-height:1.1; letter-spacing:-.015em}
+  .foot .f-lockup em{display:block; font-style:normal; font-size:15px; font-weight:700; color:var(--green); margin-top:4px}
+  .foot p{margin:0; font-size:13.5px; color:var(--muted); max-width:44ch}
+  .foot .f-byline{font-weight:700; color:var(--ink-2); font-size:14px; margin-bottom:6px}
+
+  /* ————— Phone-first fixes (≤640px) — desktop rules above are untouched ————— */
+  @media (max-width:640px){
+    /* Narrower gutters so content gets the width, not the margins */
+    .wrap{padding:0 16px}
+
+    /* Modern phone menu (owner: no pills): closed, the sticky bar is
+       just monogram + wordmark + a Menu button (~52px tall, so content
+       never slides under it). Open, the six destinations drop down as
+       large plain text rows in a full-width panel — no chips, no pills. */
+    html{scroll-padding-top:68px}
+    .nav-inner{flex-wrap:wrap; gap:8px; padding-top:6px; padding-bottom:6px}
+    .brand-chip{flex:1 1 auto; padding:0; min-height:40px; gap:9px}
+    .brand-chip .brand-name{font-size:18px}
+    .brand-chip .monogram svg{width:30px; height:30px; border-radius:8px}
+    .menu-toggle{display:inline-flex}
+    .nav-links{
+      display:none; flex-direction:column; align-items:stretch; gap:0;
+      flex:1 1 100%; width:100%; margin-left:0;
+      border-top:1px solid var(--line); margin-top:2px; padding:4px 0 2px;
+    }
+    .section-nav.menu-open .nav-links{display:flex}
+    .section-nav .nav-btn{
+      display:flex; align-items:center; width:100%; min-height:52px; height:auto;
+      text-align:left; padding:13px 6px 13px 16px; font-size:17px; font-weight:700;
+      white-space:normal; color:var(--ink-2);
+      border-bottom:1px solid var(--line);
+    }
+    .section-nav .nav-btn:last-child{border-bottom:none}
+    .section-nav .nav-btn::after{display:none}
+    .section-nav .nav-btn::before{
+      content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px;
+      background:transparent; border-radius:2px;
+    }
+    .section-nav .nav-btn[aria-current="page"]{color:var(--ink)}
+    .section-nav .nav-btn[aria-current="page"]::before{background:var(--green)}
+    .foot-nav{gap:4px 18px}
+    .foot-nav .nav-btn{flex:0 1 auto; padding:8px 2px; font-size:14px}
+
+    /* Hero stays compact on the phone too — no oversized headline */
+    .hero{padding-top:24px}
+    .hero-sm{padding-top:22px}
+    .lockup h1{font-size:clamp(32px, 9.5vw, 40px)}
+    .lockup .brand-title{font-size:clamp(23px, 7vw, 28px)}
+    .paired{gap:12px; margin-top:12px}
+    .paired .rule{width:32px}
+    .paired p{font-size:17px}
+    .concept{font-size:16.5px; margin-top:16px}
+    .section-title{margin-top:20px}
+
+    /* Counts: stacked already — let the sub-copy use the full width */
+    .counts{margin-top:36px}
+    .count .sub{max-width:none}
+
+    /* Sections breathe less so more review fits above the fold */
+    .timeline-section{padding-top:44px}
+    .slate-section{padding-top:36px}
+    .standard{padding:40px 0 52px}
+
+    /* Timeline markers: three ~100px columns get smaller type, not overflow */
+    .marker{padding:0 4px}
+    .marker .when{font-size:11px; letter-spacing:.05em}
+    .marker .name{font-size:17px}
+    .verdict-note{padding:16px}
+    .verdict-note p{font-size:14.5px}
+
+    /* Review rows: tighter grid, nothing can push past the right edge */
+    .review-row{gap:8px 14px}
+    .r-main{min-width:0}
+    .r-main h3, .r-meta, .r-review, .r-tip p{overflow-wrap:break-word}
+    .r-side{max-width:100%}
+    .pill{max-width:100%}
+    .r-stars .star-glyphs{font-size:16px; letter-spacing:1px}
+    .mini, .mini-labels{max-width:100%}
+    .r-tip{padding:11px 12px}
+
+    /* Owner star picker: wrap instead of overflowing — five 44px stars,
+       then Clear wraps to its own line when the row runs out of room */
+    .star-picker{flex-wrap:wrap; flex:1 1 auto; min-width:0; row-gap:8px}
+    .owner-row{gap:10px 16px}
+    .owner-row .o-name, .owner-row .o-preview{overflow-wrap:break-word}
+
+    /* Instructions steps: slimmer number column */
+    .step{grid-template-columns:36px 1fr; gap:8px 16px; padding:20px 0}
+
+    /* Filters stay readable and tappable in two tidy rows */
+    .filter-btn{padding:10px 14px}
+
+    /* Tips & Tricks on a phone: group head stacks, the link back to the
+       review goes full width so it is an easy thumb target, and the
+       Owner tip editor takes the whole row instead of squeezing beside
+       the review name */
+    .tip-group{padding:22px 0 24px}
+    .tip-group-head{flex-direction:column; gap:12px}
+    .tip-group-head h3, .tip-group-head .t-meta{overflow-wrap:break-word}
+    .tip-back-btn{width:100%; text-align:center}
+    .tip-group .r-tip{max-width:100%}
+    .tip-editor{flex:1 1 100%}
+    .tip-editor-actions .tip-save-btn{flex:1 1 auto}
+    .tip-editor-actions .tip-clear-btn{flex:0 1 auto}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Section navigation — slim bar + text links (desktop) / dropdown panel (phone) -->
+  <nav class="section-nav" id="sectionNav" aria-label="Review sections">
+    <div class="wrap nav-inner">
+      <button class="brand-chip" type="button" data-view="products" aria-label="Lived &amp; Reviewed — Products home">
+        <span class="monogram" aria-hidden="true"><svg viewBox="0 0 64 64" width="36" height="36"><rect width="64" height="64" rx="14" fill="#75E3B3"/><text x="32" y="43" font-family="Manrope, Arial, Helvetica, sans-serif" font-weight="800" font-size="24" fill="#101316" text-anchor="middle">L&amp;R</text></svg></span>
+        <span class="brand-name">Lived &amp; Reviewed</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span class="mt-label">Menu</span>
+        <span class="mt-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <button class="nav-btn" type="button" data-view="products" aria-current="page">Products</button>
+        <button class="nav-btn" type="button" data-view="concerts">Concerts &amp; Shows</button>
+        <button class="nav-btn" type="button" data-view="food">Food &amp; Restaurants</button>
+        <button class="nav-btn" type="button" data-view="tips">Tips &amp; Tricks</button>
+        <button class="nav-btn" type="button" data-view="owner">Owner area</button>
+        <button class="nav-btn" type="button" data-view="instructions">How to use it</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ================= PRODUCTS ================= -->
+    <div class="view" id="view-products">
+
+    <!-- Brand lockup -->
+    <section class="hero" aria-label="Introduction">
+      <div class="lockup">
+        <h1>Lived &amp; <em>Reviewed</em></h1>
+        <div class="paired">
+          <span class="rule" aria-hidden="true"></span>
+          <p>First take · Three months · A full year in</p>
+        </div>
+        <p class="concept">
+          Most product reviews are written in the first week. These aren&rsquo;t.
+          <strong>All products are reviewed three times</strong> — first take, three months,
+          and a full year in — so the verdict is based on what it was actually like to own,
+          not just to open. That three-times promise is for products only: shows and
+          restaurants further down get one visit and one honest verdict.
+        </p>
+      </div>
+
+      <!-- Truthful counts -->
+      <div class="counts" role="group" aria-label="Current slate counts">
+        <div class="count">
+          <div class="num">9</div>
+          <div class="label">Reviews in progress</div>
+          <div class="sub">Pages open and being lived with right now.</div>
+        </div>
+        <div class="count yes">
+          <div class="num">3<small>YES</small></div>
+          <div class="label">Verdicts so far: would buy again</div>
+          <div class="sub">Three products have earned a YES.</div>
+        </div>
+        <div class="count">
+          <div class="num">6</div>
+          <div class="label">Still pending</div>
+          <div class="sub">Waiting on their long-term markers before any verdict.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature timeline -->
+    <section class="timeline-section" aria-labelledby="timeline-h">
+      <div class="section-head">
+        <h2 id="timeline-h">One product. Three reviews.</h2>
+        <p>The same product, checked at three points in its life. Tap a marker to see what each check is for.</p>
+      </div>
+
+      <div class="timeline" id="tlProducts">
+        <div class="track-wrap">
+          <div class="track" aria-hidden="true"><div class="track-fill" id="trackFill"></div></div>
+          <div class="markers" role="group" aria-label="Review markers">
+            <button class="marker" type="button" data-stage="0" aria-pressed="true">
+              <span class="pip">1</span>
+              <span class="when">Day one</span>
+              <span class="name">First Take</span>
+            </button>
+            <button class="marker" type="button" data-stage="1" aria-pressed="false">
+              <span class="pip">2</span>
+              <span class="when">Living with it</span>
+              <span class="name">Three Months</span>
+            </button>
+            <button class="marker" type="button" data-stage="2" aria-pressed="false">
+              <span class="pip">3</span>
+              <span class="when">The verdict</span>
+              <span class="name">One Year In</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="marker-detail" aria-live="polite">
+          <div class="d-when" id="dWhen">Marker 1 · Day one</div>
+          <div>
+            <h3 id="dTitle">Unboxing / first impressions</h3>
+            <p id="dBody">What&rsquo;s in the box, how it&rsquo;s built, setup, and the first honest impression — recorded before daily use has a chance to change it. No verdict yet. First impressions are a starting point, not a conclusion.</p>
+          </div>
+        </div>
+
+        <div class="verdict-note">
+          <span class="badge">YES</span>
+          <p><strong>The only verdict that counts is the last one.</strong> At one year in, each product gets a plain answer — <strong>YES, would buy it again</strong>, or not. Once the owner sets a rating in the Owner area, <strong>1–5 stars appear right beside the verdict</strong>; a review with no rating set shows no stars at all.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Review slate -->
+    <section class="slate-section" data-slate aria-labelledby="slate-h">
+      <div class="slate-head">
+        <div class="section-head">
+          <h2 id="slate-h">The review slate</h2>
+          <p>Nine reviews in progress. Each row shows exactly where that product sits on the timeline.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter the slate">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 9</button>
+          <button class="filter-btn" type="button" data-filter="verdict" aria-pressed="false">Verdict in · 3</button>
+          <button class="filter-btn" type="button" data-filter="m3" aria-pressed="false">3-month due · 3</button>
+          <button class="filter-btn" type="button" data-filter="y1" aria-pressed="false">One Year In due · 3</button>
+        </div>
+      </div>
+
+      <p class="slate-note"><strong>A note on the names:</strong> product names have not been supplied for this working page yet, so entries below are honest placeholders. The stages and verdict counts are real — 3 YES, 6 pending — the product titles will be filled in as each review page is named.</p>
+
+      <div class="slate" id="slateList">
+
+        <!-- Verdict in — YES -->
+        <article class="review-row" data-group="verdict">
+          <div class="r-num">01</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 01 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · All three markers complete</div>
+            <div class="mini" aria-label="Progress: unboxing done, three months done, one year done">
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would buy again</span>
+            <span class="r-verdict-text">One Year In · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict">
+          <div class="r-num">02</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 02 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · All three markers complete</div>
+            <div class="mini" aria-label="Progress: unboxing done, three months done, one year done">
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would buy again</span>
+            <span class="r-verdict-text">One Year In · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict">
+          <div class="r-num">03</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 03 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · All three markers complete</div>
+            <div class="mini" aria-label="Progress: unboxing done, three months done, one year done">
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would buy again</span>
+            <span class="r-verdict-text">One Year In · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <!-- 3-month due -->
+        <article class="review-row" data-group="m3">
+          <div class="r-num">04</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 04 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · Unboxing published, living with it now</div>
+            <div class="mini" aria-label="Progress: unboxing done, three-month marker due next">
+              <span class="m-dot done"></span><span class="m-line"></span>
+              <span class="m-dot next"></span><span class="m-line"></span>
+              <span class="m-dot"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage due">3-month due</span>
+            <span class="r-verdict-text">Unboxing done · Verdict pending</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="m3">
+          <div class="r-num">05</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 05 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · Unboxing published, living with it now</div>
+            <div class="mini" aria-label="Progress: unboxing done, three-month marker due next">
+              <span class="m-dot done"></span><span class="m-line"></span>
+              <span class="m-dot next"></span><span class="m-line"></span>
+              <span class="m-dot"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage due">3-month due</span>
+            <span class="r-verdict-text">Unboxing done · Verdict pending</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="m3">
+          <div class="r-num">06</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 06 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · Unboxing published, living with it now</div>
+            <div class="mini" aria-label="Progress: unboxing done, three-month marker due next">
+              <span class="m-dot done"></span><span class="m-line"></span>
+              <span class="m-dot next"></span><span class="m-line"></span>
+              <span class="m-dot"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage due">3-month due</span>
+            <span class="r-verdict-text">Unboxing done · Verdict pending</span>
+          </div>
+        </article>
+
+        <!-- 1-year due -->
+        <article class="review-row" data-group="y1">
+          <div class="r-num">07</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 07 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · Three-month check published</div>
+            <div class="mini" aria-label="Progress: unboxing done, three months done, one-year marker due next">
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span><span class="m-line"></span>
+              <span class="m-dot next"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage due">One Year In due</span>
+            <span class="r-verdict-text">3-month done · Verdict pending</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="y1">
+          <div class="r-num">08</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 08 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · Three-month check published</div>
+            <div class="mini" aria-label="Progress: unboxing done, three months done, one-year marker due next">
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span><span class="m-line"></span>
+              <span class="m-dot next"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage due">One Year In due</span>
+            <span class="r-verdict-text">3-month done · Verdict pending</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="y1">
+          <div class="r-num">09</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Review 09 — product name to be added</span></h3>
+            <div class="r-meta">Category to be added · Three-month check published</div>
+            <div class="mini" aria-label="Progress: unboxing done, three months done, one-year marker due next">
+              <span class="m-dot done"></span><span class="m-line done"></span>
+              <span class="m-dot done"></span><span class="m-line"></span>
+              <span class="m-dot next"></span>
+            </div>
+            <div class="mini-labels"><span>Unboxing</span><span>3 months</span><span>One Year In</span></div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage due">One Year In due</span>
+            <span class="r-verdict-text">3-month done · Verdict pending</span>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-filter" id="emptyFilter" hidden>No reviews in this group yet.</p>
+    </section>
+
+    <!-- Standard -->
+    <section class="standard" aria-label="How reviews work">
+      <div class="standard-grid">
+        <div class="standard-cell">
+          <h3>Nothing is rushed.</h3>
+          <p>A product can impress on day one and fall apart by month four — or start rough and prove itself. That&rsquo;s why no verdict is given until the one-year check. If a marker isn&rsquo;t due yet, the review says so and waits.</p>
+        </div>
+        <div class="standard-cell">
+          <h3>One plain question.</h3>
+          <p>After a full year of living with it: would you buy it again? YES means it earned its place. Anything else is said plainly, with the three markers there to show how the answer changed — or didn&rsquo;t — over time.</p>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /view-products -->
+
+    <!-- ================= CONCERTS & SHOWS ================= -->
+    <div class="view" id="view-concerts" hidden>
+
+    <section class="hero hero-sm" aria-label="Concerts and shows introduction">
+      <div class="lockup">
+        <p class="brand-title">Lived &amp; <em>Reviewed</em></p>
+        <div class="paired">
+          <span class="rule" aria-hidden="true"></span>
+          <p>One Night · One Honest Verdict</p>
+        </div>
+        <h2 class="section-title">Concerts &amp; Shows</h2>
+        <p class="concept">
+          A show is a night, not something you live with for a year.
+          <strong>Every show here gets one visit and one honest verdict</strong> —
+          what the night was actually like, and one plain answer at the end of it:
+          would I go again? No return visit and no year-later re-check is promised.
+        </p>
+      </div>
+
+      <div class="counts" role="group" aria-label="Concerts and shows slate counts">
+        <div class="count">
+          <div class="num">6</div>
+          <div class="label">Shows on the slate</div>
+          <div class="sub">Placeholder entries — artists and venues to be added.</div>
+        </div>
+        <div class="count yes">
+          <div class="num">0</div>
+          <div class="label">Verdicts in so far</div>
+          <div class="sub">Verdicts land with the review itself, right after the show.</div>
+        </div>
+        <div class="count">
+          <div class="num">6</div>
+          <div class="label">Not yet seen</div>
+          <div class="sub">Once a show is seen, its review and verdict are final.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" aria-labelledby="concerts-timeline-h">
+      <div class="section-head">
+        <h2 id="concerts-timeline-h">One night. One verdict.</h2>
+        <p>A comedian like Mary Santora can&rsquo;t be re-reviewed a year later — that night, that room, and that crowd only happen once. So there is no timeline here and no follow-up check scheduled.</p>
+      </div>
+      <div class="verdict-note" style="margin-top:32px">
+        <span class="badge">YES</span>
+        <p><strong>The verdict comes with the review.</strong> After the show, each act gets one plain answer — <strong>YES, would go again</strong>, or not. Once the owner sets a rating in the Owner area, <strong>1–5 stars appear right beside the verdict</strong>; unrated shows show no stars. There is no return-visit check and no one-year re-review for shows.</p>
+      </div>
+    </section>
+
+    <section class="slate-section" data-slate aria-labelledby="concerts-slate-h">
+      <div class="slate-head">
+        <div class="section-head">
+          <h2 id="concerts-slate-h">The show slate</h2>
+          <p>Six entries being lined up. Each show gets one visit and one verdict — no follow-up check is scheduled.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter the show slate">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 6</button>
+          <button class="filter-btn" type="button" data-filter="tosee" aria-pressed="false">To be seen · 6</button>
+        </div>
+      </div>
+
+      <p class="slate-note"><strong>A note on the names:</strong> no shows have been named for this section yet, so entries below are honest placeholders. Each real show gets a single review from the night itself, ending in one verdict: would I go again? Once the owner rates it in the Owner area, its 1–5 stars show beside that verdict — until then, no stars are shown.</p>
+
+      <div class="slate">
+
+        <article class="review-row" data-group="tosee">
+          <div class="r-num">01</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Show 01 — artist / show name to be added</span></h3>
+            <div class="r-meta">Venue to be added · Not yet seen</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be seen</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="tosee">
+          <div class="r-num">02</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Show 02 — artist / show name to be added</span></h3>
+            <div class="r-meta">Venue to be added · Not yet seen</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be seen</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="tosee">
+          <div class="r-num">03</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Show 03 — artist / show name to be added</span></h3>
+            <div class="r-meta">Venue to be added · Not yet seen</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be seen</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="tosee">
+          <div class="r-num">04</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Show 04 — artist / show name to be added</span></h3>
+            <div class="r-meta">Venue to be added · Not yet seen</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be seen</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="tosee">
+          <div class="r-num">05</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Show 05 — artist / show name to be added</span></h3>
+            <div class="r-meta">Venue to be added · Not yet seen</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be seen</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="tosee">
+          <div class="r-num">06</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Show 06 — artist / show name to be added</span></h3>
+            <div class="r-meta">Venue to be added · Not yet seen</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be seen</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-filter" hidden>No shows in this group yet.</p>
+    </section>
+
+    <section class="standard" aria-label="How show reviews work">
+      <div class="standard-grid">
+        <div class="standard-cell">
+          <h3>Judged on the night itself.</h3>
+          <p>A live show can&rsquo;t be lived with for a year, and the same night never comes round again. So the review is written from that one visit — the act, the room, the crowd, the openers — while it&rsquo;s still fresh, not held back for a later check that can&rsquo;t honestly happen.</p>
+        </div>
+        <div class="standard-cell">
+          <h3>One plain question.</h3>
+          <p>Would I go again? YES means it was worth the night and the money, and I&rsquo;d be back next time they&rsquo;re local. Anything else is said plainly, right in that same review.</p>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /view-concerts -->
+
+    <!-- ================= FOOD & RESTAURANTS ================= -->
+    <div class="view" id="view-food" hidden>
+
+    <section class="hero hero-sm" aria-label="Food and restaurants introduction">
+      <div class="lockup">
+        <p class="brand-title">Lived &amp; <em>Reviewed</em></p>
+        <div class="paired">
+          <span class="rule" aria-hidden="true"></span>
+          <p>One Visit · One Honest Verdict</p>
+        </div>
+        <h2 class="section-title">Food &amp; Restaurants</h2>
+        <p class="concept">
+          One meal, honestly reported.
+          <strong>Every place here gets one visit and one honest verdict</strong> —
+          what was ordered, what it cost, what was great and what was just okay,
+          and one plain answer at the end of it: would I eat there again?
+          No three-month or year-later re-check is promised.
+        </p>
+      </div>
+
+      <div class="counts" role="group" aria-label="Food and restaurants slate counts">
+        <div class="count">
+          <div class="num">11</div>
+          <div class="label">Places on the slate</div>
+          <div class="sub">Eight reviewed, three still lined up to visit.</div>
+        </div>
+        <div class="count yes">
+          <div class="num">8<small>YES</small></div>
+          <div class="label">Verdicts in so far</div>
+          <div class="sub">Cilantro Taqueria, Lopez Taqueria, Antonio&rsquo;s Pizza, Handel&rsquo;s, Bylo Gyro, Panda Express, Hilarities, and Ctown Parking — would go again.</div>
+        </div>
+        <div class="count">
+          <div class="num">3</div>
+          <div class="label">Not yet visited</div>
+          <div class="sub">Once a place is visited, its review and verdict are final.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" aria-labelledby="food-timeline-h">
+      <div class="section-head">
+        <h2 id="food-timeline-h">One visit. One verdict.</h2>
+        <p>A restaurant is judged on the meal that was actually served — that food, that service, that bill. There is no timeline here and no follow-up check scheduled a year later.</p>
+      </div>
+      <div class="verdict-note" style="margin-top:32px">
+        <span class="badge">YES</span>
+        <p><strong>The verdict comes with the review.</strong> After the visit, each place gets one plain answer — <strong>YES, would eat there again</strong>, or not. Once the owner sets a rating in the Owner area, <strong>1–5 stars appear right beside the verdict</strong>; unrated places show no stars. There is no three-month check and no one-year re-review for restaurants.</p>
+      </div>
+    </section>
+
+    <section class="slate-section" data-slate aria-labelledby="food-slate-h">
+      <div class="slate-head">
+        <div class="section-head">
+          <h2 id="food-slate-h">The food slate</h2>
+          <p>Eight places reviewed, three still lined up. Each place gets one visit and one verdict — no follow-up check is scheduled.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter the food slate">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All 11</button>
+          <button class="filter-btn" type="button" data-filter="verdict" aria-pressed="false">Verdict in · 8</button>
+          <button class="filter-btn" type="button" data-filter="tovisit" aria-pressed="false">To be visited · 3</button>
+        </div>
+      </div>
+
+      <p class="slate-note"><strong>How to read this slate:</strong> Cilantro Taqueria, Lopez Taqueria, Antonio&rsquo;s Pizza, Handel&rsquo;s, Bylo Gyro, Panda Express, Hilarities, and Ctown Parking below are real reviews from real visits, with their verdicts in. The other three entries are still placeholders — places lined up to visit. Each real place gets a single review from the visit itself, ending in one verdict: would I eat there again?</p>
+
+      <div class="slate">
+
+        <article class="review-row" data-group="verdict" data-initial-rating="5">
+          <div class="r-num">01</div>
+          <div class="r-main">
+            <h3>Cilantro Taqueria</h3>
+            <div class="r-meta">Mexican · Taqueria · Bowls &amp; birria tacos</div>
+            <p class="r-review">Good every time — and you get a lot of food for the price. Everything is amazing, but the <strong>bowls and the birria tacos</strong> are the standouts: third best I&rsquo;ve ever had. The only birria ahead of it is a place in New Mexico, which still holds first.</p>
+            <div class="r-tip">
+              <span class="tip-label">Tip</span>
+              <p><strong>Go on a Monday:</strong> bowls are <strong>$8.99 on Mondays</strong> — same bowl, better price.</p>
+            </div>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would eat there again</span>
+            <span class="r-verdict-text">Visited · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict" data-initial-rating="4">
+          <div class="r-num">02</div>
+          <div class="r-main">
+            <h3>Lopez Taqueria</h3>
+            <div class="r-meta">Mexican · Taqueria · Birria pizza &amp; ramen · Visited last night with my wife</div>
+            <p class="r-review">Two dishes, two completely different stories. The <strong>birria pizza was amazing</strong> — great, and worth going back for on its own. The <strong>ramen was inedible</strong>: it tasted like grease, almost like dog food — hard to describe, but neither my wife nor I could eat it. That ramen is why this is <strong>4 stars, not 5</strong> — the pizza carries it. I would try Lopez again, and I might even give the ramen another try one day — maybe it was just an off day? I don&rsquo;t know, but I&rsquo;m not writing it off completely yet.</p>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would eat there again</span>
+            <span class="r-verdict-text">Visited · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict">
+          <div class="r-num">03</div>
+          <div class="r-main">
+            <h3>Antonio&rsquo;s Pizza</h3>
+            <div class="r-meta">Pizza · Westlake · Buffalo, sausage &amp; pepperoni, and cheese pizzas</div>
+            <p class="r-review">Three pizzas, and two of them were <strong>top notch</strong>. The <strong>sausage, pepperoni, and banana pepper pizza</strong> and the <strong>cheese pizza</strong> were both top notch — they remind me of <strong>Geppetto&rsquo;s pizza back in the day, but better</strong>. The <strong>Buffalo pizza was just ok</strong>: the chicken was dry and old tasting, and there was too much sauce.</p>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would eat there again</span>
+            <span class="r-verdict-text">Visited · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict" data-initial-rating="5">
+          <div class="r-num">04</div>
+          <div class="r-main">
+            <h3>Handel&rsquo;s</h3>
+            <div class="r-meta">Ice cream · Monkey Business</div>
+            <p class="r-review">The <strong>Monkey Business</strong> is <strong>the best ice cream in the world</strong> — plain and simple. That&rsquo;s the whole review: no qualifier, no close second named. If you go to Handel&rsquo;s, that&rsquo;s the one to get.</p>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would eat there again</span>
+            <span class="r-verdict-text">Visited · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict" data-initial-rating="4.5">
+          <div class="r-num">05</div>
+          <div class="r-main">
+            <h3>Bylo Gyro</h3>
+            <div class="r-meta">Gyro · Chicken gyro, regular gyro &amp; fries</div>
+            <p class="r-review">The <strong>chicken gyro is amazing</strong>. The <strong>fries are amazing</strong> too — and the <strong>seasoning on the fries is so good</strong>. The <strong>regular gyro is also great</strong>. That&rsquo;s why this is <strong>4.5 stars</strong> — chicken gyro and those fries carry it.</p>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would eat there again</span>
+            <span class="r-verdict-text">Visited · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict" data-initial-rating="3.5">
+          <div class="r-num">06</div>
+          <div class="r-main">
+            <h3>Panda Express</h3>
+            <div class="r-meta">Fast food · Chinese-American · Hit or miss</div>
+            <p class="r-review"><strong>Hit or miss</strong> — that&rsquo;s the honest take. When it hits, it&rsquo;s <strong>decent for the price</strong>, and worth it for the price when it hits. When it misses, it misses. That back-and-forth is why this is <strong>3.5 stars</strong>: good value, just not every time.</p>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would eat there again</span>
+            <span class="r-verdict-text">Visited · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict">
+          <div class="r-num">07</div>
+          <div class="r-main">
+            <h3>Hilarities</h3>
+            <div class="r-meta">Food &amp; drink · Comedy club night · Margarita flatbread, fries &amp; drinks</div>
+            <p class="r-review">The <strong>margarita flatbread was amazing</strong> — that&rsquo;s the one I&rsquo;d get again, and it earns the YES on its own. The <strong>fries were just okay</strong> — fine alongside, nothing to go back for by themselves. <strong>Steph&rsquo;s alcoholic drink was really good</strong>, too. Flatbread amazing, drink really good, fries just okay: that&rsquo;s the honest split from the night.</p>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would eat there again</span>
+            <span class="r-verdict-text">Visited · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="verdict">
+          <div class="r-num">08</div>
+          <div class="r-main">
+            <h3>Ctown Parking</h3>
+            <div class="r-meta">Parking · For Hilarities nights</div>
+            <p class="r-review"><strong>Great experience</strong> — this is the parking for Hilarities nights, and it just worked. Easy to recommend for anyone heading to a show there: park here, get validated, and the night starts without a parking headache.</p>
+            <div class="r-tip">
+              <span class="tip-label">Tip</span>
+              <p><strong>Park at Ctown Parking when going to Hilarities:</strong> they validate, so you <strong>save money</strong>. It&rsquo;s a little hard to find the first time, but obvious once you find it.</p>
+            </div>
+          </div>
+          <div class="r-side">
+            <span class="pill verdict-yes">YES — would park there again</span>
+            <span class="r-verdict-text">Visited · <strong>Verdict in</strong></span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="tovisit">
+          <div class="r-num">09</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Place 09 — restaurant name to be added</span></h3>
+            <div class="r-meta">Cuisine / neighborhood to be added · Not yet visited</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be visited</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="tovisit">
+          <div class="r-num">10</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Place 10 — restaurant name to be added</span></h3>
+            <div class="r-meta">Cuisine / neighborhood to be added · Not yet visited</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be visited</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+        <article class="review-row" data-group="tovisit">
+          <div class="r-num">11</div>
+          <div class="r-main">
+            <h3><span class="pending-name">Place 11 — restaurant name to be added</span></h3>
+            <div class="r-meta">Cuisine / neighborhood to be added · Not yet visited</div>
+          </div>
+          <div class="r-side">
+            <span class="pill stage">To be visited</span>
+            <span class="r-verdict-text">Verdict comes with the review</span>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-filter" hidden>No places in this group yet.</p>
+    </section>
+
+    <section class="standard" aria-label="How restaurant reviews work">
+      <div class="standard-grid">
+        <div class="standard-cell">
+          <h3>Judged on the visit itself.</h3>
+          <p>The review covers the meal that was actually served: what was ordered, what stood out, what fell flat, and what it cost — written from that one visit, not held back for a later check.</p>
+        </div>
+        <div class="standard-cell">
+          <h3>One plain question.</h3>
+          <p>Would I eat there again? YES means it earned a return trip — and the dish worth ordering again is named in the review. Anything else is said plainly, right in that same review.</p>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /view-food -->
+
+    <!-- ================= TIPS & TRICKS ================= -->
+    <div class="view" id="view-tips" hidden>
+
+    <section class="hero hero-sm" aria-label="Tips and tricks introduction">
+      <div class="lockup">
+        <p class="brand-title">Lived &amp; <em>Reviewed</em></p>
+        <div class="paired">
+          <span class="rule" aria-hidden="true"></span>
+          <p>Insider notes · From real visits</p>
+        </div>
+        <h2 class="section-title">Tips &amp; Tricks</h2>
+        <p class="concept">
+          The little things you only learn by actually going — a deal day, a parking
+          trick, the dish to order. <strong>Every tip from every review is collected here</strong>,
+          grouped by the place it belongs to, and each one links back to its full review.
+          A tip always lives on its review first; this page gathers them in one place.
+        </p>
+      </div>
+
+      <div class="counts" role="group" aria-label="Tips and tricks counts">
+        <div class="count">
+          <div class="num" id="tipsCountNum">2</div>
+          <div class="label">Tips collected</div>
+          <div class="sub">Pulled straight from the reviews themselves — nothing here exists only on this page.</div>
+        </div>
+        <div class="count">
+          <div class="num" id="tipsPlacesNum">2</div>
+          <div class="label">Places with a tip</div>
+          <div class="sub">Each place below is a review you can jump back to.</div>
+        </div>
+        <div class="count">
+          <div class="num" id="tipsSectionsNum">1</div>
+          <div class="label">Sections covered</div>
+          <div class="sub">Tips can come from Products, Concerts &amp; Shows, or Food &amp; Restaurants.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slate-section" aria-labelledby="tips-h">
+      <div class="section-head">
+        <h2 id="tips-h">Every tip, by place</h2>
+        <p>Grouped by place, in the same order the reviews appear in their sections. Tap the place&rsquo;s button to go back to the full review the tip came from.</p>
+      </div>
+
+      <div class="tips-list" id="tipsList">
+        <div class="tip-group">
+          <div class="tip-group-head">
+            <div>
+              <h3>Cilantro Taqueria</h3>
+              <div class="t-meta">Food &amp; Restaurants · Mexican · Taqueria · Bowls &amp; birria tacos</div>
+            </div>
+          </div>
+          <div class="r-tip">
+            <span class="tip-label">Tip</span>
+            <p><strong>Go on a Monday:</strong> bowls are <strong>$8.99 on Mondays</strong> — same bowl, better price.</p>
+          </div>
+        </div>
+        <div class="tip-group">
+          <div class="tip-group-head">
+            <div>
+              <h3>Ctown Parking</h3>
+              <div class="t-meta">Food &amp; Restaurants · Parking · For Hilarities nights</div>
+            </div>
+          </div>
+          <div class="r-tip">
+            <span class="tip-label">Tip</span>
+            <p><strong>Park at Ctown Parking when going to Hilarities:</strong> they validate, so you <strong>save money</strong>. It&rsquo;s a little hard to find the first time, but obvious once you find it.</p>
+          </div>
+        </div>
+      </div>
+      <p class="tips-empty" id="tipsEmpty" hidden>No tips yet. When a review gets a tip — set in the Owner area — it shows up here as well as on the review itself.</p>
+    </section>
+
+    <section class="standard" aria-label="How tips work">
+      <div class="standard-grid">
+        <div class="standard-cell">
+          <h3>One tip, two homes.</h3>
+          <p>A tip is written once, on its review — the Monday deal sits under the Cilantro Taqueria review, in context. This page collects that same tip so it can be browsed on its own, and links straight back to the review it came from.</p>
+        </div>
+        <div class="standard-cell">
+          <h3>Added in the Owner area.</h3>
+          <p>Tips are added and edited in the Owner area, one per review, in the Tips editor there. Save a tip and it appears on the review and here at the same time; clear it and it leaves both places.</p>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /view-tips -->
+
+    <!-- ================= OWNER AREA ================= -->
+    <div class="view" id="view-owner" hidden>
+
+    <section class="hero hero-sm" aria-label="Owner area introduction">
+      <div class="lockup">
+        <p class="brand-title">Lived &amp; <em>Reviewed</em></p>
+        <div class="paired">
+          <span class="rule" aria-hidden="true"></span>
+          <p>Owner area</p>
+        </div>
+        <h2 class="section-title">Ratings &amp; tips</h2>
+        <p class="concept">
+          Every review can carry a <strong>1–5 star rating in half-star steps</strong> (for example 3.5 or 4.5), set here by the owner.
+          Tap the <strong>right half of a star for a full star</strong> or the <strong>left half for a half star</strong>, and the stars appear straight away on the public
+          review, right beside its verdict — 4.5 shows as four filled stars and one half-filled star, with no number written after the stars. Tap <strong>Clear</strong> to take a rating off —
+          an unrated review shows no stars at all.
+        </p>
+        <p class="concept">
+          This is also where <strong>tips</strong> live: each review can carry one tip, written in the
+          <strong>Tips editor</strong> further down this page. Save a tip and it appears on the review itself
+          and collected under its place in <strong>Tips &amp; Tricks</strong> — edit or clear it here and both places update together.
+        </p>
+      </div>
+    </section>
+
+    <section class="slate-section" style="padding-top:40px" aria-labelledby="owner-h">
+      <div class="section-head">
+        <h2 id="owner-h">Ratings, review by review</h2>
+        <p>One row per review across Products, Concerts &amp; Shows, and Food &amp; Restaurants. Changes show on the public pages as soon as you set them.</p>
+      </div>
+      <div id="ownerGroups"></div>
+    </section>
+
+    <section class="slate-section" style="padding-top:8px" aria-labelledby="owner-tips-h">
+      <div class="section-head">
+        <h2 id="owner-tips-h">Tips, review by review</h2>
+        <p>One tip per review. Write it the way you&rsquo;d tell it — a deal day, a parking trick, what to order. Saving puts it on the public review and in Tips &amp; Tricks at the same time; clearing takes it out of both.</p>
+      </div>
+      <div id="ownerTipsGroups"></div>
+    </section>
+
+    </div><!-- /view-owner -->
+
+    <!-- ================= HOW TO USE IT ================= -->
+    <div class="view" id="view-instructions" hidden>
+
+    <section class="hero hero-sm" aria-label="How to use this site">
+      <div class="lockup">
+        <p class="brand-title">Lived &amp; <em>Reviewed</em></p>
+        <div class="paired">
+          <span class="rule" aria-hidden="true"></span>
+          <p>How to use it</p>
+        </div>
+        <h2 class="section-title">Running the site, step by step</h2>
+        <p class="concept">
+          The short version of how a review gets from a first take to a verdict —
+          including the star rating and its tip.
+        </p>
+      </div>
+    </section>
+
+    <section aria-label="Steps">
+      <div class="steps">
+        <div class="step">
+          <div class="s-num">01</div>
+          <div>
+            <h3>Open the review&rsquo;s section</h3>
+            <p>Products, Concerts &amp; Shows, and Food &amp; Restaurants each have their own slate. Products are checked three times — first take, three months, and a full year in. Shows and restaurants get one visit and one verdict.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="s-num">02</div>
+          <div>
+            <h3>Give the verdict</h3>
+            <p>Every review ends in one plain answer: would I buy it, go to it, or eat there again — YES, or not, said plainly. Products only get that verdict at the one-year check.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="s-num">03</div>
+          <div>
+            <h3>Set the star rating in the Owner area</h3>
+            <p>Open the <strong>Owner area</strong>, find the review, and tap a star from 1 to 5 — <span class="star-inline" aria-hidden="true">★★★★★</span> <span class="sr-only">(five stars)</span>. For a half rating like 4.5, tap the <strong>left half</strong> of the star — ratings step by 0.5, and the star itself shows half-filled. Tap the <strong>right half</strong> for the full star. The stars appear on the public review right beside its verdict as filled and half-filled stars only, with no number written after them. Leave a review unrated and no stars show at all. Changed your mind? Tap a different star, or tap <strong>Clear</strong> in the Owner area to remove the rating.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="s-num">04</div>
+          <div>
+            <h3>Add or edit the review&rsquo;s tip</h3>
+            <p>Still in the <strong>Owner area</strong>, scroll to <strong>Tips, review by review</strong>, find the review, and write its one tip in the box — the insider note from the visit, like Cilantro Taqueria&rsquo;s Monday bowls deal. Tap <strong>Save tip</strong> and the tip appears in two places at once: as the Tip card on the public review, and collected under that place in <strong>Tips &amp; Tricks</strong>, which links back to the review. To change it, edit the words and save again; to take it off, tap <strong>Clear tip</strong> and it leaves both places.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="s-num">05</div>
+          <div>
+            <h3>Check it reads right in public</h3>
+            <p>Go back to the review&rsquo;s section and look at its row: verdict first, stars beside it, and its Tip card underneath if it has one. Then open <strong>Tips &amp; Tricks</strong> and check the same tip is collected there under its place, with the button back to the full review. If the stars aren&rsquo;t there, the review is unrated — set them in the Owner area.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /view-instructions -->
+
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <div class="f-lockup">Lived &amp; Reviewed <em>Honest reviews · plain verdicts</em></div>
+        <nav class="foot-nav" aria-label="Review sections">
+          <button class="nav-btn" type="button" data-view="products" aria-current="page">Products</button>
+          <button class="nav-btn" type="button" data-view="concerts">Concerts &amp; Shows</button>
+          <button class="nav-btn" type="button" data-view="food">Food &amp; Restaurants</button>
+          <button class="nav-btn" type="button" data-view="tips">Tips &amp; Tricks</button>
+          <button class="nav-btn" type="button" data-view="owner">Owner area</button>
+          <button class="nav-btn" type="button" data-view="instructions">How to use it</button>
+        </nav>
+      </div>
+      <div>
+        <p>All products are reviewed three times — first take, three months, and a full year in. Shows and restaurants get one visit and one honest verdict: would I go again, or eat there again?</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var stages = [
+      {
+        when: "Marker 1 · Day one",
+        title: "Unboxing / first impressions",
+        body: "What\u2019s in the box, how it\u2019s built, setup, and the first honest impression \u2014 recorded before daily use has a chance to change it. No verdict yet. First impressions are a starting point, not a conclusion.",
+        fill: 0
+      },
+      {
+        when: "Marker 2 · Three Months",
+        title: "Three Months \u2014 living with it",
+        body: "The novelty is gone. This check covers daily use: what held up, what wore, what got annoying, and what quietly became essential. Still no final verdict \u2014 but the direction is usually clear by here.",
+        fill: 50
+      },
+      {
+        when: "Marker 3 · One Year In",
+        title: "One Year In \u2014 the verdict",
+        body: "A full year of ownership. Durability, cost of keeping it, and whether it still earns its place. This is the only point where the verdict is given: YES \u2014 would buy it again \u2014 or not, said plainly.",
+        fill: 100
+      }
+    ];
+    var markers = Array.prototype.slice.call(document.querySelectorAll("#tlProducts .marker"));
+    var dWhen = document.getElementById("dWhen");
+    var dTitle = document.getElementById("dTitle");
+    var dBody = document.getElementById("dBody");
+    var fill = document.getElementById("trackFill");
+    function selectStage(i){
+      markers.forEach(function(m, idx){
+        m.setAttribute("aria-pressed", idx === i ? "true" : "false");
+      });
+      dWhen.textContent = stages[i].when;
+      dTitle.textContent = stages[i].title;
+      dBody.textContent = stages[i].body;
+      fill.style.width = stages[i].fill + "%";
+    }
+    markers.forEach(function(m){
+      m.addEventListener("click", function(){
+        selectStage(parseInt(m.getAttribute("data-stage"), 10));
+      });
+    });
+    selectStage(0);
+
+    // Slate filters — scoped per slate so each section filters independently
+    Array.prototype.slice.call(document.querySelectorAll("[data-slate]")).forEach(function(scope){
+      var filterBtns = Array.prototype.slice.call(scope.querySelectorAll(".filter-btn"));
+      var rows = Array.prototype.slice.call(scope.querySelectorAll(".review-row"));
+      var empty = scope.querySelector(".empty-filter");
+      filterBtns.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var f = btn.getAttribute("data-filter");
+          filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          var visible = 0;
+          rows.forEach(function(row){
+            var show = (f === "all" || row.getAttribute("data-group") === f);
+            row.hidden = !show;
+            if (show) visible++;
+          });
+          if (empty) empty.hidden = visible !== 0;
+        });
+      });
+    });
+  })();
+</script>
+<script>
+  (function(){
+    // ——— Section navigation ———
+    var views = ["products", "concerts", "food", "tips", "owner", "instructions"];
+    var navBtns = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
+    // ——— Phone menu toggle: slim bar stays closed until tapped ———
+    var sectionNav = document.getElementById("sectionNav");
+    var menuToggle = document.getElementById("menuToggle");
+    function closeMenu(){
+      if (sectionNav) sectionNav.classList.remove("menu-open");
+      if (menuToggle){
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+      }
+    }
+    if (menuToggle && sectionNav){
+      menuToggle.addEventListener("click", function(){
+        var open = sectionNav.classList.toggle("menu-open");
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape") closeMenu();
+      });
+    }
+    function showView(name, pushHash){
+      closeMenu();
+      if (views.indexOf(name) === -1) name = "products";
+      views.forEach(function(v){
+        document.getElementById("view-" + v).hidden = (v !== name);
+      });
+      navBtns.forEach(function(b){
+        if (b.getAttribute("data-view") === name) { b.setAttribute("aria-current", "page"); }
+        else { b.removeAttribute("aria-current"); }
+      });
+      if (pushHash && window.history && history.replaceState) {
+        history.replaceState(null, "", "#" + name);
+      }
+      window.scrollTo(0, 0);
+    }
+    navBtns.forEach(function(b){
+      b.addEventListener("click", function(){ showView(b.getAttribute("data-view"), true); });
+    });
+    var start = (window.location.hash || "").replace("#", "");
+    showView(start, false);
+
+    // ——— Generic three-marker timeline ———
+    function setupTimeline(id, stages){
+      var root = document.getElementById(id);
+      if (!root) return;
+      var markers = Array.prototype.slice.call(root.querySelectorAll(".marker"));
+      var dWhen = root.querySelector(".d-when");
+      var dTitle = root.querySelector(".d-title");
+      var dBody = root.querySelector(".d-body");
+      var fill = root.querySelector(".track-fill");
+      function select(i){
+        markers.forEach(function(m, idx){ m.setAttribute("aria-pressed", idx === i ? "true" : "false"); });
+        dWhen.textContent = stages[i].when;
+        dTitle.textContent = stages[i].title;
+        dBody.textContent = stages[i].body;
+        fill.style.width = stages[i].fill + "%";
+      }
+      markers.forEach(function(m){
+        m.addEventListener("click", function(){ select(parseInt(m.getAttribute("data-stage"), 10)); });
+      });
+      select(0);
+    }
+
+
+  })();
+</script>
+<script>
+  (function(){
+    // ——— Star ratings ———
+    // Ratings live in memory for this session and are set only in the Owner
+    // area. A review with no rating set shows no stars on its public row.
+    var SECTIONS = [
+      { view: "products",  label: "Products" },
+      { view: "concerts",  label: "Concerts & Shows" },
+      { view: "food",      label: "Food & Restaurants" }
+    ];
+    var ratings = {};   // reviewId -> 0.5..5 in 0.5 steps — seeded below from data-initial-rating
+    var reviews = [];   // { id, title, sectionLabel, row, starsEl }
+
+    function formatRating(n){
+      return (n % 1 === 0) ? String(Math.round(n)) : n.toFixed(1);
+    }
+    function starGlyphs(n){
+      var out = "";
+      for (var i = 1; i <= 5; i++){
+        if (n >= i){
+          out += '<span aria-hidden="true">★</span>';
+        } else if (n >= i - 0.5){
+          out += '<span class="half-star" aria-hidden="true"><span class="half-bg">★</span><span class="half-filled">★</span></span>';
+        } else {
+          out += '<span class="off" aria-hidden="true">☆</span>';
+        }
+      }
+      return out;
+    }
+
+    // Collect every public review row and give it a (hidden) stars slot
+    // beside its verdict.
+    SECTIONS.forEach(function(sec){
+      var viewEl = document.getElementById("view-" + sec.view);
+      if (!viewEl) return;
+      Array.prototype.slice.call(viewEl.querySelectorAll(".review-row")).forEach(function(row, idx){
+        var id = sec.view + "-" + (idx + 1);
+        var titleEl = row.querySelector("h3");
+        var title = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : id;
+        var side = row.querySelector(".r-side");
+        var starsEl = document.createElement("span");
+        starsEl.className = "r-stars";
+        starsEl.hidden = true;
+        if (side) side.appendChild(starsEl);
+        var initial = parseFloat(row.getAttribute("data-initial-rating") || "0");
+        if (initial >= 0.5 && initial <= 5 && (initial * 2) % 1 === 0) ratings[id] = initial;
+        reviews.push({ id: id, title: title, sectionLabel: sec.label, row: row, starsEl: starsEl, pickerBtns: [], previewEl: null });
+      });
+    });
+
+    function renderPublic(r){
+      var n = ratings[r.id] || 0;
+      if (!n){
+        r.starsEl.hidden = true;
+        r.starsEl.innerHTML = "";
+      } else {
+        r.starsEl.hidden = false;
+        r.starsEl.setAttribute("role", "img");
+        r.starsEl.setAttribute("aria-label", "Rated " + formatRating(n) + " out of 5 stars");
+        r.starsEl.innerHTML =
+          '<span class="star-glyphs">' + starGlyphs(n) + '</span>';
+      }
+      // Keep the owner row in step: whole stars pressed up to floor(n);
+      // the star at the half position gets the half-on style.
+      r.pickerBtns.forEach(function(btn, i){
+        var starVal = i + 1;
+        var isHalfPos = !!(n && starVal === Math.ceil(n) && n % 1 !== 0);
+        btn.setAttribute("aria-pressed", (n && (starVal <= Math.floor(n) || isHalfPos)) ? "true" : "false");
+        if (isHalfPos){
+          btn.classList.add("half-on");
+        } else {
+          btn.classList.remove("half-on");
+        }
+      });
+      if (r.previewEl){
+        r.previewEl.innerHTML = n
+          ? 'Showing on the public review: <strong>' + formatRating(n) + ' out of 5 stars</strong>, beside the verdict.'
+          : 'Showing on the public review: <strong>no stars</strong> — this review is unrated.';
+      }
+    }
+
+    function setRating(r, n){
+      // Snap to the nearest 0.5 step and clamp to 0.5–5 (0 clears).
+      n = Math.round(n * 2) / 2;
+      if (n === 0) { delete ratings[r.id]; }
+      else { ratings[r.id] = Math.min(5, Math.max(0.5, n)); }
+      renderPublic(r);
+    }
+    // Build the Owner area: one picker per review, grouped by section.
+    var ownerGroups = document.getElementById("ownerGroups");
+    if (ownerGroups){
+      SECTIONS.forEach(function(sec){
+        var group = document.createElement("div");
+        group.className = "owner-group";
+        var h = document.createElement("h3");
+        h.textContent = sec.label;
+        group.appendChild(h);
+        var list = document.createElement("div");
+        list.className = "owner-list";
+        reviews.filter(function(r){ return r.sectionLabel === sec.label; }).forEach(function(r){
+          var rowEl = document.createElement("div");
+          rowEl.className = "owner-row";
+
+          var info = document.createElement("div");
+          var name = document.createElement("div");
+          name.className = "o-name";
+          name.textContent = r.title;
+          var meta = document.createElement("div");
+          meta.className = "o-meta";
+          meta.textContent = sec.label;
+          var preview = document.createElement("div");
+          preview.className = "o-preview";
+          r.previewEl = preview;
+          info.appendChild(name); info.appendChild(meta); info.appendChild(preview);
+
+          var picker = document.createElement("div");
+          picker.className = "star-picker";
+          picker.setAttribute("role", "group");
+          picker.setAttribute("aria-label", "Star rating for " + r.title);
+          for (var i = 1; i <= 5; i++){
+            (function(n){
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "star-btn";
+              b.innerHTML = '<span class="star-char" aria-hidden="true">★</span>';
+              b.setAttribute("aria-pressed", "false");
+              b.setAttribute("aria-label", "Star " + n + " for " + r.title + " — tap the left half for " + (n - 0.5) + " stars, the right half for " + n + " stars");
+              b.addEventListener("click", function(e){
+                // Left half of the star = half rating; right half = full.
+                // Keyboard clicks (detail 0, no offset) always count as full.
+                var isHalf = false;
+                if (e && e.detail !== 0 && typeof e.offsetX === "number"){
+                  var w = b.getBoundingClientRect().width || 44;
+                  isHalf = e.offsetX < w / 2;
+                }
+                setRating(r, isHalf ? n - 0.5 : n);
+              });
+              r.pickerBtns.push(b);
+              picker.appendChild(b);
+            })(i);
+          }
+          var clear = document.createElement("button");
+          clear.type = "button";
+          clear.className = "star-clear";
+          clear.textContent = "Clear";
+          clear.setAttribute("aria-label", "Remove the star rating for " + r.title);
+          clear.addEventListener("click", function(){ setRating(r, 0); });
+          picker.appendChild(clear);
+
+          rowEl.appendChild(info);
+          rowEl.appendChild(picker);
+          list.appendChild(rowEl);
+        });
+        group.appendChild(list);
+        ownerGroups.appendChild(group);
+      });
+    }
+
+    reviews.forEach(renderPublic);
+  })();
+</script>
+<script>
+  (function(){
+    // ——— Tips & Tricks ———
+    // A tip lives on its review (a .r-tip card inside the review row).
+    // This script collects every tip from every review into the Tips &
+    // Tricks view, grouped by place, and builds the Owner area's tip
+    // editor: saving a tip there updates the review card and the Tips
+    // view together; clearing removes it from both.
+    var SECTIONS = [
+      { view: "products",  label: "Products" },
+      { view: "concerts",  label: "Concerts & Shows" },
+      { view: "food",      label: "Food & Restaurants" }
+    ];
+    var entries = []; // { id, view, sectionLabel, title, meta, row, main, statusEl, textarea }
+
+    SECTIONS.forEach(function(sec){
+      var viewEl = document.getElementById("view-" + sec.view);
+      if (!viewEl) return;
+      Array.prototype.slice.call(viewEl.querySelectorAll(".review-row")).forEach(function(row, idx){
+        var id = sec.view + "-" + (idx + 1);
+        if (!row.id) row.id = "review-" + id;
+        var titleEl = row.querySelector("h3");
+        var metaEl = row.querySelector(".r-meta");
+        entries.push({
+          id: id,
+          view: sec.view,
+          sectionLabel: sec.label,
+          title: titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : id,
+          meta: metaEl ? metaEl.textContent.replace(/\s+/g, " ").trim() : "",
+          row: row,
+          main: row.querySelector(".r-main"),
+          statusEl: null,
+          textarea: null
+        });
+      });
+    });
+
+    function tipEl(entry){ return entry.row.querySelector(".r-tip"); }
+    function tipText(entry){
+      var t = tipEl(entry);
+      if (!t) return "";
+      var p = t.querySelector("p");
+      return (p ? p.textContent : t.textContent).replace(/\s+/g, " ").trim();
+    }
+
+    function goToReview(entry){
+      var navBtn = document.querySelector('.section-nav [data-view="' + entry.view + '"]');
+      if (navBtn) navBtn.click();
+      window.setTimeout(function(){
+        entry.row.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        entry.row.classList.remove("flash");
+        // Restart the highlight even on repeat taps
+        void entry.row.offsetWidth;
+        entry.row.classList.add("flash");
+      }, 60);
+    }
+
+    function buildTips(){
+      var list = document.getElementById("tipsList");
+      var empty = document.getElementById("tipsEmpty");
+      if (!list) return;
+      list.innerHTML = "";
+      var count = 0;
+      var sectionsSeen = {};
+      entries.forEach(function(entry){
+        var t = tipEl(entry);
+        if (!t || !tipText(entry)) return;
+        count++;
+        sectionsSeen[entry.view] = true;
+
+        var group = document.createElement("div");
+        group.className = "tip-group";
+
+        var head = document.createElement("div");
+        head.className = "tip-group-head";
+        var headText = document.createElement("div");
+        var h = document.createElement("h3");
+        h.textContent = entry.title;
+        var meta = document.createElement("div");
+        meta.className = "t-meta";
+        meta.textContent = entry.sectionLabel + (entry.meta ? " · " + entry.meta : "");
+        headText.appendChild(h);
+        headText.appendChild(meta);
+        var back = document.createElement("button");
+        back.type = "button";
+        back.className = "tip-back-btn";
+        back.textContent = "Read the full review";
+        back.setAttribute("aria-label", "Go back to the full review of " + entry.title);
+        back.addEventListener("click", function(){ goToReview(entry); });
+        head.appendChild(headText);
+        head.appendChild(back);
+        group.appendChild(head);
+
+        group.appendChild(t.cloneNode(true));
+        list.appendChild(group);
+      });
+      if (empty) empty.hidden = count !== 0;
+      var cNum = document.getElementById("tipsCountNum");
+      var pNum = document.getElementById("tipsPlacesNum");
+      var sNum = document.getElementById("tipsSectionsNum");
+      if (cNum) cNum.textContent = String(count);
+      if (pNum) pNum.textContent = String(count);
+      if (sNum) sNum.textContent = String(Object.keys(sectionsSeen).length);
+      // Keep each Owner editor's status line in step
+      entries.forEach(function(entry){
+        if (entry.statusEl){
+          entry.statusEl.innerHTML = tipText(entry)
+            ? 'Showing on the review and in <strong>Tips &amp; Tricks</strong>.'
+            : 'No tip on this review yet — it shows in neither place.';
+        }
+      });
+    }
+
+    function setTip(entry, text){
+      text = (text || "").replace(/\s+/g, " ").trim();
+      var existing = tipEl(entry);
+      if (!text){
+        if (existing) existing.parentNode.removeChild(existing);
+      } else if (existing){
+        var p = existing.querySelector("p");
+        if (p) p.textContent = text; else existing.textContent = text;
+      } else if (entry.main){
+        var card = document.createElement("div");
+        card.className = "r-tip";
+        var label = document.createElement("span");
+        label.className = "tip-label";
+        label.textContent = "Tip";
+        var para = document.createElement("p");
+        para.textContent = text;
+        card.appendChild(label);
+        card.appendChild(para);
+        entry.main.appendChild(card);
+      }
+      buildTips();
+    }
+
+    // Build the Owner area tip editors: one per review, grouped by section.
+    var ownerTipsGroups = document.getElementById("ownerTipsGroups");
+    if (ownerTipsGroups){
+      SECTIONS.forEach(function(sec){
+        var group = document.createElement("div");
+        group.className = "owner-group";
+        var h = document.createElement("h3");
+        h.textContent = sec.label;
+        group.appendChild(h);
+        var list = document.createElement("div");
+        list.className = "owner-list";
+        entries.filter(function(e){ return e.view === sec.view; }).forEach(function(entry){
+          var rowEl = document.createElement("div");
+          rowEl.className = "owner-row";
+
+          var info = document.createElement("div");
+          var name = document.createElement("div");
+          name.className = "o-name";
+          name.textContent = entry.title;
+          var meta = document.createElement("div");
+          meta.className = "o-meta";
+          meta.textContent = sec.label;
+          var status = document.createElement("div");
+          status.className = "tip-status";
+          entry.statusEl = status;
+          info.appendChild(name); info.appendChild(meta); info.appendChild(status);
+
+          var editor = document.createElement("div");
+          editor.className = "tip-editor";
+          var ta = document.createElement("textarea");
+          ta.value = tipText(entry);
+          ta.setAttribute("aria-label", "Tip for " + entry.title);
+          ta.setAttribute("placeholder", "Write the tip for this review…");
+          entry.textarea = ta;
+          var actions = document.createElement("div");
+          actions.className = "tip-editor-actions";
+          var save = document.createElement("button");
+          save.type = "button";
+          save.className = "tip-save-btn";
+          save.textContent = "Save tip";
+          save.setAttribute("aria-label", "Save the tip for " + entry.title + " — shows on the review and in Tips & Tricks");
+          save.addEventListener("click", function(){ setTip(entry, ta.value); });
+          var clear = document.createElement("button");
+          clear.type = "button";
+          clear.className = "tip-clear-btn";
+          clear.textContent = "Clear tip";
+          clear.setAttribute("aria-label", "Remove the tip for " + entry.title + " from the review and Tips & Tricks");
+          clear.addEventListener("click", function(){ ta.value = ""; setTip(entry, ""); });
+          actions.appendChild(save);
+          actions.appendChild(clear);
+          editor.appendChild(ta);
+          editor.appendChild(actions);
+
+          rowEl.appendChild(info);
+          rowEl.appendChild(editor);
+          list.appendChild(rowEl);
+        });
+        group.appendChild(list);
+        ownerTipsGroups.appendChild(group);
+      });
+    }
+
+    buildTips();
+  })();
+</script>
+</body>
+</html>
